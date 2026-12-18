@@ -35,6 +35,22 @@
       overflow-x: hidden;
     }
 
+    /* --- AJUSTE AUTOMÁTICO PARA CELULARES --- */
+    @media (max-width: 768px) {
+      body {
+        background-image: url('fondo-cel.jpeg'); /* Fondo vertical para celular */
+        background-size: cover;
+        background-position: center top;
+        background-attachment: scroll; /* Evita fallos de zoom en iPhone/Android */
+        padding: 15px 10px;
+      }
+
+      .marco {
+        max-width: 92%;
+        padding: 34px 20px 38px;
+      }
+    }
+
     /* --- ANIMACIONES GLOBALES --- */
     @keyframes flotar {
       0%, 100% { transform: translateY(0px); }
