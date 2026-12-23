@@ -19,18 +19,18 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body {
+    body {
       font-family: 'Montserrat', sans-serif;
       background-color: var(--fondo);
       background-image: url('fondo1.jpeg');
-      background-size: contain;        /* Muestra la imagen completa sin recortarla */
-      background-position: center top;
+      background-size: cover;
+      background-position: center center;
       background-repeat: no-repeat;
       background-attachment: fixed;
       color: var(--texto);
       display: flex;
       justify-content: center;
-      padding: 15px;
+      padding: 25px 15px;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -41,12 +41,12 @@
         background-image: url('fondo-cel.jpeg'); /* Fondo vertical para celular */
         background-size: cover;
         background-position: center top;
-        background-attachment: scroll; /* Evita fallos de zoom en iPhone/Android */
+        background-attachment: scroll;
         padding: 15px 10px;
       }
 
       .marco {
-        max-width: 92%;
+        max-width: 94%;
         padding: 34px 20px 38px;
       }
     }
@@ -103,7 +103,7 @@
 
     /* --- MARCO PRINCIPAL TIPO ARCO --- */
     .marco {
-      background: linear-gradient(180deg, #fffdfb 0%, #fcf6f2 100%);
+      background: linear-gradient(180deg, rgba(255, 253, 251, 0.94) 0%, rgba(252, 246, 242, 0.94) 100%);
       max-width: 430px;
       width: 100%;
       border-radius: 215px 215px 18px 18px;
@@ -141,14 +141,6 @@
       font-weight: 600;
     }
 
-    .sub-mom {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.1rem;
-      color: var(--dorado);
-      margin-top: 8px;
-      font-weight: normal;
-    }
-
     .nombre-bebe {
       font-family: 'Great Vibes', cursive;
       font-size: 3.2rem;
@@ -178,6 +170,22 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+
+    .para-invitado {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--rosa-oscuro);
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .para-invitado strong {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      font-weight: normal;
+      color: var(--dorado);
+      margin-left: 4px;
     }
 
     .sobre-wrap {
@@ -240,21 +248,7 @@
       font-weight: 600;
       animation: parpadeoSuave 2.2s ease-in-out infinite;
     }
-    .para-invitado {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      color: var(--rosa-oscuro);
-      margin-top: 10px;
-      letter-spacing: 0.5px;
-    }
 
-    .para-invitado strong {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.85rem;
-      font-weight: normal;
-      color: var(--dorado);
-      margin-left: 4px;
-    }
     /* --- INVITACIÓN COMPLETA --- */
     #contenido {
       display: none;
@@ -303,7 +297,6 @@
       animation: aparecer 0.8s ease forwards;
     }
 
-    /* Retrasos escalonados para entrada elegante */
     #contenido.visible .seccion:nth-of-type(1) { animation-delay: 0.2s; }
     #contenido.visible .seccion:nth-of-type(2) { animation-delay: 0.35s; }
     #contenido.visible .seccion:nth-of-type(3) { animation-delay: 0.5s; }
@@ -419,12 +412,12 @@
       background: linear-gradient(135deg, var(--rosa-palo), var(--rosa-oscuro));
       color: #fff;
       text-decoration: none;
-      padding: 12px 28px;
+      padding: 12px 24px;
       border-radius: 25px;
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 1px;
-      margin-top: 14px;
+      margin: 14px 4px 0;
       box-shadow: 0 4px 12px rgba(184, 124, 127, 0.25);
       transition: transform 0.2s;
       animation: pulsoBoton 2.6s ease-in-out infinite;
@@ -432,62 +425,13 @@
 
     .btn-rosa:hover { transform: scale(1.04); }
 
-    /* Dress code colores */
-    .paleta {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .muestra {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(197, 155, 95, 0.4);
-      animation: flotar 3.5s ease-in-out infinite;
-    }
-    .muestra:nth-child(2) { animation-delay: 0.3s; }
-    .muestra:nth-child(3) { animation-delay: 0.6s; }
-
-    /* Foto + Polaroid Ultrasonido */
-    .galeria-embarazo {
-      position: relative;
-      margin: 28px auto;
-      max-width: 300px;
-    }
-
-    .foto-principal {
-      width: 100%;
-      border-radius: 12px;
-      display: block;
-      border: 3px solid var(--beige);
-      box-shadow: 0 6px 18px rgba(90, 74, 66, 0.12);
-    }
-
-    .polaroid {
-      position: absolute;
-      bottom: -18px;
-      left: -14px;
-      width: 105px;
-      background: #fff;
-      padding: 6px 6px 18px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
-      transform: rotate(-8deg);
-    }
-
-    .polaroid img {
-      width: 100%;
-      display: block;
-    }
-
     .separador {
       width: 65px;
       height: 1px;
       background: var(--dorado);
       margin: 22px auto;
       opacity: 0.65;
-    } 
+    }
   </style>
 </head>
 <body>
@@ -502,10 +446,10 @@
     <span class="particula" style="left: 90%; animation-duration: 13s; animation-delay: 5s;">🌸🧸</span>
   </div>
 
-  <!-- Música de fondo (guarda tu canción como musica.mp3 en la misma carpeta) -->
- <audio id="audioFondo" loop>
-  <source src="musica.mp3" type="audio/mpeg">
-</audio>
+  <!-- Música de fondo -->
+  <audio id="audioFondo" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
 
   <!-- 1. PORTADA CON SOBRE -->
   <div id="portadaSobre">
@@ -513,6 +457,7 @@
       <div class="icono-tema">🌸🧸</div>
       <div class="titulo-evento">BABY<br>SHOWER</div>
       <div class="nombre-bebe">Dafnne Amely</div>
+
       <!-- Etiqueta personalizada para el invitado -->
       <div id="paraInvitado" class="para-invitado" style="display: none;">
         Para: <strong id="nombreInvitado"></strong>
@@ -523,10 +468,6 @@
         <div class="sello-cera">D</div>
       </div>
 
-      <div class="sobre-wrap" id="sobreBtn">
-        <div class="solapa"></div>
-        <div class="sello-cera">D</div>
-      </div>
       <p class="texto-clic">Clic para ver la invitación</p>
     </div>
   </div>
@@ -558,7 +499,6 @@
       <div class="separador"></div>
 
       <!-- Fecha y Hora -->
-  <!-- Fecha y Hora -->
       <div class="seccion">
         <p class="texto-suave">Acompáñanos el día:</p>
         <div class="fecha-fila">
@@ -570,9 +510,10 @@
           2027 • 3:00 p. m.
         </p>
         <p style="font-size: 0.85rem; color: var(--dorado); font-weight: 600; margin-top: 6px; letter-spacing: 0.5px;">
-           Hotel Piramidal
+          📍 Hotel Piramidal
         </p>
       </div>
+
       <!-- Cuenta regresiva -->
       <div class="seccion">
         <p class="cursiva-titulo">Cuenta</p>
@@ -590,12 +531,11 @@
 
       <div class="separador"></div>
 
-     <!-- Lugar -->
+      <!-- Lugar -->
       <div class="seccion">
         <p class="cursiva-titulo">Lugar</p>
-    
         <p class="texto-suave">
-          Hotel Piramidal, Salon Ramses<br>
+          Hotel Piramidal, Salón Ramsés<br>
           Santiago, Veraguas.
         </p>
         <a class="btn-rosa" href="https://maps.app.goo.gl/RaNkCCdzWnJ9HADz6" target="_blank" rel="noopener noreferrer">
@@ -610,12 +550,11 @@
       <div class="seccion">
         <p class="cursiva-titulo">Te esperamos</p>
         <div class="caja-puestos">
-          Hemos reservado <strong id="puestos">2</strong> puestos especiales para ti.
+          Hemos reservado <strong>2 puestos especiales</strong> para ti.
         </div>
       </div>
 
-    
-     <!-- Muestra de cariño -->
+      <!-- Muestra de cariño -->
       <div class="seccion">
         <p class="cursiva-titulo">Muestra de cariño</p>
         <p class="mayus-sub">Lluvia de sobres</p>
@@ -628,7 +567,7 @@
       <div class="seccion">
         <p class="cursiva-titulo">Tu presencia hará este momento aún más especial.</p>
         <p class="texto-suave" style="margin-top:8px;">
-         Confirmar asistencia hasta el 1 de enero de 2027.
+          Confirmar asistencia hasta el 1 de enero de 2027.
         </p>
         <a class="btn-rosa" id="btnWhatsapp" href="#" role="button">Confirmar por WhatsApp</a>
       </div>
@@ -646,10 +585,20 @@
     const audio = document.getElementById('audioFondo');
     const btnMusica = document.getElementById('btnMusica');
 
-    // Leer puestos dinámicos desde la URL (ej: invitacion.html?puestos=2)
+    // Leer puestos y nombre del invitado desde la URL
     const params = new URLSearchParams(window.location.search);
-    if (params.get('puestos')) {
-      document.getElementById('puestos').textContent = params.get('puestos');
+
+    const numPuestos = params.get('puestos');
+    if (numPuestos) {
+      const textoPuesto = numPuestos === '1' ? '1 puesto especial' : numPuestos + ' puestos especiales';
+      document.querySelector('.caja-puestos').innerHTML =
+        'Hemos reservado <strong>' + textoPuesto + '</strong> para ti.';
+    }
+
+    const nombreParam = params.get('para');
+    if (nombreParam) {
+      document.getElementById('nombreInvitado').textContent = nombreParam;
+      document.getElementById('paraInvitado').style.display = 'block';
     }
 
     sobre.addEventListener('click', function () {
@@ -709,8 +658,6 @@
 
     actualizarContador();
     setInterval(actualizarContador, 1000);
-
-    
 
     // Enlace directo a WhatsApp
     document.getElementById('btnWhatsapp').addEventListener('click', function (event) {
